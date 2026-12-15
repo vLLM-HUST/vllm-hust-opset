@@ -43,9 +43,11 @@ def register_builtins() -> None:
     if _BUILTINS_REGISTERED:
         return
     from .optimizations import LinearSwiGLUGraph, PersistentMatmulEmpty
+    from .optimizations.qwen35_gdn_prepost_fusion import Qwen35GDNPrePostFusion
     from .optimizations.qwen35_moe_gate257 import Qwen35MoEGate257
 
     register(PersistentMatmulEmpty())
     register(LinearSwiGLUGraph())
     register(Qwen35MoEGate257())
+    register(Qwen35GDNPrePostFusion())
     _BUILTINS_REGISTERED = True
