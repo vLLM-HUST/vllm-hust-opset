@@ -24,3 +24,14 @@ all paths explicitly in your runner.
 Every new optimization should add an independent experiment directory, a
 portable runner and evidence-boundary documentation. Write outputs outside this
 repository and submit measurements to benchmark.
+
+## Qwen3.5 Gated DeltaNet pre/post-processing fusion
+
+- `qwen35_gdn_prepost_fusion/correctness_and_bench.py`: BF16/FP16 shape/dtype
+  correctness gate and synchronized `NPUGraph` / Eager microbenchmark.
+- `qwen35_gdn_prepost_fusion/profile_ops.py`: `torch_npu.profiler` hardware
+  kernel-level profiling proof in `NPUGraph` mode.
+- `qwen35_gdn_prepost_fusion/run_small_mmlu200.py`: portable matched `B0`/`B1`
+  Graph-mode (`FULL_AND_PIECEWISE`) runner for Small MMLU-Pro and continuous
+  qualification (all model, SDK, protocol, and output paths must be passed
+  explicitly; write outputs outside this repository).
